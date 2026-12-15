@@ -6,20 +6,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || 'harish2008',
-  database: process.env.DB_NAME || 'student_management'
+  database: process.env.DB_NAME || 'student_management',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
 });
 
-db.connect((err) => {
-  if (err) {
-    console.error('Database connection failed:', err);
-    return;
-  }
-  console.log('Connected to MySQL database');
-});
+console.log('MySQL connection pool created');
 
 // Get all students
 app.get('/students', (req, res) => {
